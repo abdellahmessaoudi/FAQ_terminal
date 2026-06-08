@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header style="display:flex; justify-content: center; align-items:center;">
+
+    <h1 style="font-family: Arial, Helvetica, sans-serif; color:white;">FAQ-Terminal</h1>
+</header>
+<section  class="faq">
+    
+    <div class="chat-container"> 
+        <div class="terminal-window">
+            <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="btn close"></span>
+                        <span class="btn minimize"></span>
+                        <span class="btn maximize"></span>
+                    </div>
+                    <div class="terminal-title">bash - FAQ-Terminal</div>
+            </div>
+        </div>
+        <div  class="chat-box" id="box">
+            <div style="display:flex; text-align:left; flex-direction:row;">
+                <p style="color:rgb(172, 169, 171);display:inline;margin-right:20px;">C:/User/FAQ $</p>
+                <p style="color:#22d3ee;display:inline" id="command" ></p>
+                <div class="command-p"></div>
+            </div>
+            <div class="typewriter" id="type">
+                <p id="paragraph" style="display:inline; color: #4ade80; "></p>
+            </div>
+        </div>
+        <div> 
+            <input type="text" id="prompt" class="submit">
+            <button id="submit" class="submit-btn">Submit</button>
+        </div>
+        <div style="display:flex; flex-flow:row wrap; gap:20px; max-width:600px;justify-content: center;align-items: center;">
+            <button id="1" class="questions">hello</button>
+            <button id="2" class="questions">how are you?</button>
+            <button id="3" class="questions">bye</button>
+            <button id="4" class="questions">what's your name?</button>
+            <button id="5" class="questions">question: blah blah blah blah</button>
+        </div>
+    </div>
+</section>
+    <script>
+        const box = document.getElementById('box');
+        const responses = {
+            "hello": "Hi there!",
+            "how are you?": "I'm doing well, thank you!",
+            "what's your name?": "I'm a simple chatbot.",
+            "bye": "Goodbye!",
+            "question: blah blah blah blah" : "Answer: blah blah blah blah",
+            "default": "Sorry, I don't understand that.",
+            
+        };
+        const type = document.getElementById('type');
+        const Input = document.getElementById("prompt");
+        const Paragraph = document.getElementById("paragraph");
+        const Button = document.getElementById("submit");
+        const Command = document.getElementById("command");
+        Button.addEventListener("click", () => {
+            const userInput = Input.value.toLowerCase();
+            const response = responses[userInput];
+            Paragraph.textContent = response || responses["default"];
+            Command.textContent = userInput;
+            type.classList.remove('active');
+            void type.offsetWidth;
+            type.classList.add('active');
+            box.classList.remove('boxanimation');
+            void box.offsetWidth;
+            box.classList.add('boxanimation');
+        });
+        const buttons = document.querySelectorAll("button[id^='1'], button[id^='2'], button[id^='3'], button[id^='4'], button[id^='5']");
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const userInput = button.textContent;
+                Input.value = userInput;
+            });
+        });
+
+        
+       
+    </script>
+</body>
+</html>
