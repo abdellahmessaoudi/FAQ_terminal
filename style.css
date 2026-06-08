@@ -38,7 +38,6 @@ body{
 .btn.minimize { background-color: #ffbd2e; }
 .btn.maximize { background-color: #27c93f; }
 
-/* Centered title text in header */
 .terminal-title {
     color: #999;
     font-size: 0.85rem;
